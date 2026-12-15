@@ -1,0 +1,17 @@
+{
+  "name": "standards-loop",
+  "description": "Keeps a repo's STANDARDS.md true: cheap checks on a schedule, an issue with evidence when one fails, and a pull request with the fix.",
+  "url": "https://github.com/threepointone/standards-loop",
+  "public": false,
+  "hook_attributes": { "url": "https://standards-loop.YOUR-SUBDOMAIN.workers.dev/webhooks/github", "active": true },
+  "redirect_url": "http://127.0.0.1:8976/callback",
+  "default_permissions": {
+    "contents": "write",
+    "pull_requests": "write",
+    "issues": "write",
+    "checks": "write",
+    "metadata": "read",
+    "deployments": "read"
+  },
+  "default_events": ["push", "pull_request", "deployment_status"]
+}

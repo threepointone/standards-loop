@@ -1,0 +1,18 @@
+{
+  "id": "pol_standards_loop",
+  "name": "standards-loop fix agents",
+  "egressRules": [
+    { "type": "allow", "host": "github.com" },
+    { "type": "allow", "host": "*.github.com" },
+    { "type": "allow", "host": "*.githubusercontent.com" },
+    { "type": "allow", "host": "registry.npmjs.org" },
+    { "type": "allow", "host": "*.npmjs.org" },
+    { "type": "allow", "host": "registry.yarnpkg.com" },
+    { "type": "allow", "host": "api.osv.dev" },
+    { "type": "allow", "host": "*.workers.dev" }
+  ],
+  "applyTo": [],
+  "appliesToAll": true,
+  "createdAt": "2026-12-15T00:00:00Z",
+  "updatedAt": "2026-12-15T00:00:00Z"
+}
