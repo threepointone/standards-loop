@@ -1,0 +1,36 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "standards-loop",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  // Copies axe-core's browser bundle to src/measure/axe.min.txt so it can be
+  // imported as text and injected into pages.
+  "build": { "command": "node scripts/vendor-axe.mjs" },
+  // Cloudflare Browser Rendering: runs the latency and axe checks.
+  "browser": { "binding": "BROWSER" },
+  // One Durable Object (Agents SDK) per installed repository.
+  "durable_objects": {
+    "bindings": [{ "name": "RepoAgent", "class_name": "RepoAgent" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RepoAgent"] }],
+  "vars": {
+    // "self_hosted": sandbox on Cloudflare (see sandbox/). "cloud": Anthropic-hosted sandbox.
+    "FIX_MODE": "self_hosted",
+    // Hard cap per fix session, in US cents ($100).
+    "FIX_BUDGET_CENTS": "10000",
+    // Fix sessions per breach before the loop waits for a human.
+    "MAX_FIX_ATTEMPTS": "2",
+    // Model for the compile step's gap filling (only called when the parser leaves gaps).
+    "COMPILE_MODEL": "claude-haiku-5-5",
+    // Deployment-wide switch for auto-merging CVE patch PRs. A standard must also opt in.
+    "AUTO_MERGE_ENABLED": "false",
+    // Console workspace slug, for session trace links.
+    "ANTHROPIC_WORKSPACE": "default"
+  }
+  // Secrets (set with `wrangler secret put`, see DEPLOY.md):
+  //   GITHUB_APP_ID, GITHUB_APP_PRIVATE_KEY, GITHUB_WEBHOOK_SECRET,
+  //   ANTHROPIC_API_KEY, ANTHROPIC_WEBHOOK_SIGNING_KEY,
+  //   FIX_AGENT_ID, FIX_ENVIRONMENT_ID
+}

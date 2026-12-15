@@ -1,0 +1,41 @@
+{
+  "name": "standards-loop",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "A GitHub App on Cloudflare that keeps a repo's STANDARDS.md true: cheap checks in a Worker, Claude Managed Agents for the fix.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "wrangler types --strict-vars false && tsc --noEmit",
+    "test": "vitest run --project unit --project workers",
+    "test:unit": "vitest run --project unit",
+    "test:workers": "vitest run --project workers",
+    "test:integration": "vitest run --project integration",
+    "provision": "tsx scripts/provision-anthropic.ts",
+    "check": "tsx scripts/check.ts",
+    "sandbox:setup": "node sandbox/setup.mjs",
+    "postinstall": "node scripts/vendor-axe.mjs",
+    "cf-typegen": "wrangler types --strict-vars false",
+    "register-app": "node scripts/register-github-app.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "@cloudflare/puppeteer": "^2.0.1",
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "agents": "^0.36.3",
+    "axe-core": "^4.14.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.11.3",
+    "@types/node": "^22.20.8",
+    "playwright": "^1.66.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
+  }
+}
